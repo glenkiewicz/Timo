@@ -65,6 +65,24 @@
     onScroll();
   }
 
+  // Wejście z reklamy (utm_* w adresie): przycisk Google Play dostaje znacznik
+  // źródła w parametrze referrer, więc instalacje widać w Play Console
+  // (Analiza pozyskania). Bez ciasteczek — znacznik żyje tylko w tej karcie.
+  try {
+    var q = new URLSearchParams(location.search), utm = [];
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
+      var v = q.get(k);
+      if (v) utm.push(k + '=' + encodeURIComponent(v));
+    });
+    if (utm.length) sessionStorage.setItem('timo-utm', utm.join('&'));
+    var ref = sessionStorage.getItem('timo-utm');
+    if (ref) {
+      document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) {
+        if (a.href.indexOf('referrer=') === -1) a.href += '&referrer=' + encodeURIComponent(ref);
+      });
+    }
+  } catch (e) { /* brak sessionStorage — linki zostają bez znacznika */ }
+
   // FAQ: otwarcie jednego pytania zamyka pozostałe w tej samej grupie.
   document.querySelectorAll('.faq, .doc').forEach(function (group) {
     group.addEventListener('toggle', function (e) {
