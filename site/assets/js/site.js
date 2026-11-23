@@ -65,9 +65,10 @@
     onScroll();
   }
 
-  // Wejście z reklamy (utm_* w adresie): przycisk Google Play dostaje znacznik
-  // źródła w parametrze referrer, więc instalacje widać w Play Console
-  // (Analiza pozyskania). Bez ciasteczek — znacznik żyje tylko w tej karcie.
+  // Wejście z reklamy (utm_* w adresie): przyciski sklepów dostają znacznik
+  // źródła (Google Play: referrer, App Store: pt/ct), więc pobrania widać
+  // w Play Console i App Store Connect. Bez ciasteczek — znacznik żyje tylko
+  // w tej karcie.
   try {
     var q = new URLSearchParams(location.search), utm = [];
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'].forEach(function (k) {
@@ -80,6 +81,15 @@
       document.querySelectorAll('a[href*="play.google.com/store/apps/details"]').forEach(function (a) {
         if (a.href.indexOf('referrer=') === -1) a.href += '&referrer=' + encodeURIComponent(ref);
       });
+      // App Store: pt = numer dostawcy w App Store Connect, ct = nazwa kampanii
+      // (maks. 40 znaków). Pobrania widać w Analityce → Źródła → Kampanie.
+      var r = new URLSearchParams(ref);
+      var ct = (r.get('utm_campaign') || r.get('utm_source') || '').slice(0, 40);
+      if (ct) {
+        document.querySelectorAll('a[href*="apps.apple.com/"]').forEach(function (a) {
+          if (a.href.indexOf('ct=') === -1) a.href += (a.href.indexOf('?') === -1 ? '?' : '&') + 'pt=128498663&ct=' + encodeURIComponent(ct) + '&mt=8';
+        });
+      }
     }
   } catch (e) { /* brak sessionStorage — linki zostają bez znacznika */ }
 
