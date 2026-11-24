@@ -52,6 +52,21 @@
       "source": "/prywatnosc",
       "destination": "/polityka-prywatnosci",
       "permanent": true
+    },
+    {
+      "source": "/fb1",
+      "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=fb-01",
+      "permanent": false
+    },
+    {
+      "source": "/fb2",
+      "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=fb-02",
+      "permanent": false
+    },
+    {
+      "source": "/fb3",
+      "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=fb-03",
+      "permanent": false
     }
   ]
 }
