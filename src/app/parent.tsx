@@ -256,7 +256,7 @@ export default function ParentScreen() {
             textAlign: 'center',
             marginTop: 18,
           }}>
-          Timo – zgadnij zwierzę{version ? ` · wersja ${version}` : ''}
+          Zgaduj z Timo!{version ? ` · wersja ${version}` : ''}
         </Text>
       </ScrollView>
     </View>

@@ -19,47 +19,47 @@ ROOT = pathlib.Path("site")
 APP_ID = "6801108622"
 APP_URL = f"https://apps.apple.com/pl/app/id{APP_ID}"
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.glenkiewicz.Timo&hl=pl"
-NAME = "Timo – zgadnij zwierzę"
+NAME = "Zgaduj z Timo!"
 OG_IMAGE = f"{SITE}/assets/img/og-image.jpg"
 TODAY = datetime.date.today().isoformat()
 
 PAGES = {
     "index.html": {
         "path": "/",
-        "title": "Timo – zgadnij zwierzę | Gra dla dzieci po polsku",
+        "title": "Zgaduj z Timo! | Gra dla dzieci po polsku",
         "desc": "Pomyśl o zwierzęciu, a lisek detektyw Timo zgadnie! Gra edukacyjna dla dzieci po polsku: 715 zwierząt, 24 wyprawy, głos Timo i kolekcja z ciekawostkami. Bez reklam.",
-        "og_title": "Timo – zgadnij zwierzę. Gra dla dzieci po polsku",
+        "og_title": "Zgaduj z Timo! Gra dla dzieci po polsku",
         "priority": "1.0",
     },
     "pomoc/index.html": {
         "path": "/pomoc",
-        "title": "Pomoc – najczęstsze pytania | Timo – zgadnij zwierzę",
+        "title": "Pomoc – najczęstsze pytania | Zgaduj z Timo!",
         "desc": "Jak grać w Timo, co jest za darmo, jak anulować subskrypcję, przenieść postępy na nowy telefon i usunąć dane. Odpowiedzi na najczęstsze pytania rodziców.",
-        "og_title": "Pomoc – Timo, zgadnij zwierzę",
+        "og_title": "Pomoc – Zgaduj z Timo!",
         "priority": "0.6",
         "crumb": "Pomoc",
     },
     "regulamin/index.html": {
         "path": "/regulamin",
-        "title": "Regulamin | Timo – zgadnij zwierzę",
-        "desc": "Regulamin aplikacji Timo – zgadnij zwierzę: wersja darmowa i pełna, subskrypcja w App Store, konto, zwroty i reklamacje.",
-        "og_title": "Regulamin – Timo, zgadnij zwierzę",
+        "title": "Regulamin | Zgaduj z Timo!",
+        "desc": "Regulamin aplikacji „Zgaduj z Timo!”: wersja darmowa i pełna, subskrypcja w App Store, konto, zwroty i reklamacje.",
+        "og_title": "Regulamin – Zgaduj z Timo!",
         "priority": "0.3",
         "crumb": "Regulamin",
     },
     "polityka-prywatnosci/index.html": {
         "path": "/polityka-prywatnosci",
-        "title": "Polityka prywatności | Timo – zgadnij zwierzę",
-        "desc": "Jakie dane przetwarza aplikacja Timo – zgadnij zwierzę, po co, komu je powierzamy i jak usunąć konto. Bez reklam, bez śledzenia, zdjęcia zostają na telefonie.",
-        "og_title": "Polityka prywatności – Timo, zgadnij zwierzę",
+        "title": "Polityka prywatności | Zgaduj z Timo!",
+        "desc": "Jakie dane przetwarza aplikacja „Zgaduj z Timo!”, po co, komu je powierzamy i jak usunąć konto. Bez reklam, bez śledzenia, zdjęcia zostają na telefonie.",
+        "og_title": "Polityka prywatności – Zgaduj z Timo!",
         "priority": "0.3",
         "crumb": "Polityka prywatności",
     },
     "usun-konto/index.html": {
         "path": "/usun-konto",
-        "title": "Usunięcie konta i danych | Timo – zgadnij zwierzę",
-        "desc": "Jak usunąć konto i wszystkie dane w aplikacji Timo – zgadnij zwierzę: w aplikacji albo e-mailem, bez instalowania. Co usuwamy i jak anulować subskrypcję.",
-        "og_title": "Usunięcie konta i danych – Timo, zgadnij zwierzę",
+        "title": "Usunięcie konta i danych | Zgaduj z Timo!",
+        "desc": "Jak usunąć konto i wszystkie dane w aplikacji „Zgaduj z Timo!”: w aplikacji albo e-mailem, bez instalowania. Co usuwamy i jak anulować subskrypcję.",
+        "og_title": "Usunięcie konta i danych – Zgaduj z Timo!",
         "priority": "0.3",
         "crumb": "Usunięcie konta",
     },
