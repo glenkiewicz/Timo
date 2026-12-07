@@ -67,6 +67,23 @@
       "source": "/fb3",
       "destination": "/?utm_source=facebook&utm_medium=social&utm_campaign=fb-03",
       "permanent": false
+    },
+    {
+      "source": "/grupa",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*(iPhone|iPad|iPod).*" }],
+      "destination": "https://apps.apple.com/pl/app/zgaduj-z-timo/id6801108622?l=pl&pt=128498663&ct=fb-grupy&mt=8",
+      "permanent": false
+    },
+    {
+      "source": "/grupa",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*Android.*" }],
+      "destination": "https://play.google.com/store/apps/details?id=com.glenkiewicz.Timo&hl=pl&referrer=utm_source%3Dfacebook%26utm_medium%3Dgroups%26utm_campaign%3Dfb-grupy",
+      "permanent": false
+    },
+    {
+      "source": "/grupa",
+      "destination": "/?utm_source=facebook&utm_medium=groups&utm_campaign=fb-grupy",
+      "permanent": false
     }
   ]
 }
